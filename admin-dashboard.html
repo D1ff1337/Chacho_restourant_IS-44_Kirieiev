@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/favicon.jpg">
+  <link rel="stylesheet" href="style.css">
+  <title>Admin Dashboard - CHACHO</title>
+</head>
+<body class="admin-dashboard">
+  <!-- Admin Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="img/logo2.png" height="40" alt="CHACHO Logo" class="mr-2">
+        Admin Panel
+      </a>
+      
+      <div class="navbar-nav ml-auto">
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown">
+            <i class="fas fa-user-circle mr-1"></i>Admin
+          </a>
+          <div class="dropdown-menu">
+            <a class="dropdown-item" href="#"><i class="fas fa-cog mr-2"></i>Settings</a>
+            <a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt mr-2"></i>Logout</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container-fluid">
+    <div class="row">
+      <!-- Sidebar -->
+      <nav class="col-md-3 col-lg-2 d-md-block bg-light sidebar">
+        <div class="sidebar-sticky pt-3">
+          <ul class="nav flex-column">
+            <li class="nav-item">
+              <a class="nav-link active" href="#dashboard">
+                <i class="fas fa-tachometer-alt mr-2"></i>Dashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#menu-management">
+                <i class="fas fa-utensils mr-2"></i>Menu Management
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#reservations">
+                <i class="fas fa-calendar-alt mr-2"></i>Reservations
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#messages">
+                <i class="fas fa-envelope mr-2"></i>Messages
+              </a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main role="main" class="col-md-9 ml-sm-auto col-lg-10 px-4">
+        <!-- Dashboard -->
+        <div id="dashboard" class="content-section">
+          <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">Dashboard</h1>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="row">
+            <div class="col-xl-3 col-md-6 mb-4">
+              <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                      <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Reservations</div>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalReservations">24</div>
+                    </div>
+                    <div class="col-auto">
+                      <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+              <div class="card border-left-success shadow h-100 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                      <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Menu Items</div>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800" id="totalMenuItems">18</div>
+                    </div>
+                    <div class="col-auto">
+                      <i class="fas fa-utensils fa-2x text-gray-300"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+              <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                      <div class="text-xs font-weight-bold text-info text-uppercase mb-1">New Messages</div>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800" id="newMessages">5</div>
+                    </div>
+                    <div class="col-auto">
+                      <i class="fas fa-envelope fa-2x text-gray-300"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6 mb-4">
+              <div class="card border-left-warning shadow h-100 py-2">
+                <div class="card-body">
+                  <div class="row no-gutters align-items-center">
+                    <div class="col mr-2">
+                      <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Today's Reservations</div>
+                      <div class="h5 mb-0 font-weight-bold text-gray-800" id="todayReservations">3</div>
+                    </div>
+                    <div class="col-auto">
+                      <i class="fas fa-users fa-2x text-gray-300"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Menu Management -->
+        <div id="menu-management" class="content-section d-none">
+          <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">Menu Management</h1>
+            <button class="btn btn-primary" data-toggle="modal" data-target="#addMenuItemModal">
+              <i class="fas fa-plus mr-2"></i>Add Menu Item
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-striped table-hover">
+              <thead class="thead-dark">
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Description</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="menuItemsTable">
+                <!-- Menu items will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Reservations Management -->
+        <div id="reservations" class="content-section d-none">
+          <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">Reservations</h1>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-striped table-hover">
+              <thead class="thead-dark">
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Guests</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="reservationsTable">
+                <!-- Reservations will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Messages Management -->
+        <div id="messages" class="content-section d-none">
+          <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">Customer Messages</h1>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-striped table-hover">
+              <thead class="thead-dark">
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Message</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="messagesTable">
+                <!-- Messages will be loaded here -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add Menu Item Modal -->
+  <div class="modal fade" id="addMenuItemModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Add New Menu Item</h5>
+          <button type="button" class="close" data-dismiss="modal">
+            <span>&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="addMenuItemForm">
+            <div class="form-group">
+              <label for="itemName">Item Name</label>
+              <input type="text" class="form-control" id="itemName" required>
+            </div>
+            <div class="form-group">
+              <label for="itemCategory">Category</label>
+              <select class="form-control" id="itemCategory" required>
+                <option value="breakfast">Breakfast</option>
+                <option value="lunch">Lunch & Dinner</option>
+                <option value="beverages">Dessert & Beverages</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="itemPrice">Price ($)</label>
+              <input type="number" class="form-control" id="itemPrice" step="0.01" required>
+            </div>
+            <div class="form-group">
+              <label for="itemDescription">Description</label>
+              <textarea class="form-control" id="itemDescription" rows="3" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="itemImage">Image URL</label>
+              <input type="url" class="form-control" id="itemImage" placeholder="https://example.com/image.jpg">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveMenuItem">Save Item</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/admin.js"></script>
+  
+  <style>
+    .admin-dashboard {
+      background-color: #f8f9fa;
+    }
+    
+    .sidebar {
+      position: fixed;
+      top: 56px;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+      padding: 48px 0 0;
+      box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
+    }
+    
+    .sidebar .nav-link {
+      color: #333;
+      padding: 0.75rem 1rem;
+      border-left: 3px solid transparent;
+    }
+    
+    .sidebar .nav-link.active {
+      color: var(--primary);
+      background-color: #e9ecef;
+      border-left-color: var(--primary);
+    }
+    
+    .sidebar .nav-link:hover {
+      color: var(--primary);
+    }
+    
+    .content-section {
+      padding-top: 1rem;
+    }
+    
+    .border-left-primary { border-left: 4px solid var(--primary) !important; }
+    .border-left-success { border-left: 4px solid #1cc88a !important; }
+    .border-left-info { border-left: 4px solid #36b9cc !important; }
+    .border-left-warning { border-left: 4px solid #f6c23e !important; }
+  </style>
+</body>
+</html>

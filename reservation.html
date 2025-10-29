@@ -1,231 +1,582 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <!-- Required meta tags -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   
   <!-- Bootstrap CSS -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" integrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel = "icon" type = "image/png" href = "img/favicon.jpg">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="img/favicon.jpg">
   <link rel="stylesheet" href="style.css">
-  <title>Reservation: CHACHO</title>
-
-  <script src="js/js.js"></script>
-  
+  <title>Reservation - CHACHO</title>
 </head>
 <body>
-  <header>
-    <div  style="background-image: url(img/reservation.jpeg); background-attachment: fixed; height: 600px; width: 100%; background-position: center; background-repeat: no-repeat; background-size: cover;">
-      <!-- navbar -->
-      <!-- navbar -->
-<nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-dark-transparent">
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top">
     <div class="container">
-        <a class="navbar-brand" href="index.html">
-            <img src="img/logo2.png" height="50" alt="CHACHO logo" class="img-fluid">
-        </a>
-        
-        <!-- Кнопка мобільного меню -->
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavbar" 
-                aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        
-        <!-- Основне меню -->
-        <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ml-auto">
-                <li class="nav-item">
-                    <a class="nav-link text-dark" href="index.html">HOME</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-dark" href="menu.html">MENU</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-dark" href="reservation.html">RESERVATION</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-dark" href="contact.html">CONTACT US</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link text-dark" href="about.html">ABOUT US</a>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
+      <a class="navbar-brand" href="index.html">
+        <img src="img/logo2.png" height="50" alt="CHACHO logo">
+      </a>
       
-      <div class="container flex-column d-flex justify-content-center"style=" height: 600px;">
-        <div class="text-center py-4" >
-          <h1 class="text-white py-3">
-            <span class="font-weight-bold">RESERVATION</span>
-          </h1>
-        </div>
-        <a href="#" class="gotoupbtn"><i class="far fa-arrow-alt-circle-up"></i></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">HOME</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">MENU</a></li>
+          <li class="nav-item"><a class="nav-link active" href="reservation.html">RESERVATION</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">CONTACT</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">ABOUT</a></li>
+        </ul>
       </div>
     </div>
-  </header>
-  <main>
-  <section>
-    <div class="container shadow py-5 my-5">
-      <div class="row py-3">
-        <div class="col-12 text-center px-md-5 px-sm-2 py-3">
-          <h4>BOOK A TABLE</h4>
-          <p>We look forward to welcoming you back</p>
-          <p class="px-md-5 px-sm-2 mx-5">Please note that we require card details to secure your booking. In the event that the reservation is not cancelled with 24 hours' notice, it will result in a charge of £20 per guest.</p>
-          <hr>
-        </div>
-      </div> <!--row end-->
-      <div class="row py-3 justify-content-center">
-        <div class="col-md-8 col-sm-12">
-          <form action="">
-            <div class="form-row">
-              <div class="col-md-6 mb-3">
-                <label for="name">Full Name</label>
-                <input type="text" class="form-control border-dark" placeholder="Name" required>
-              </div>
-              <div class="col-md-6 mb-3">
-                <label for="email">Email Address</label>
-                <input type="email" class="form-control border-dark" placeholder="Email" required>
-              </div>
-            </div> <!--form-row end-->
-            <div class="form-row">
-              <div class="col-md-6 mb-3">
-                <label for="numberOfPerson">Number of person</label>
-                <select class="form-control border-dark" aria-placeholder="Number of person" required>
-                  <option>1</option>
-                  <option>2</option>
-                  <option>3</option>
-                  <option>4</option>
-                  <option>5</option>
-                  <option>6</option>
-                  <option>7</option>
-                  <option>8</option>
-                  <option>9</option>
-                  <option>10</option>
-                </select>
-              </div>
-              <div class="col-md-6 mb-3">
-                <label for="phoneNumber">Phone Number</label>
-                <input type="tel" class="form-control border-dark" placeholder="+1*********" required>
-              </div>
-            </div> <!--form-row end-->
-            <div class="form-row">
-              <div class="col-md-6 mb-3">
-                <label for="date">Date</label>
-                <input type="date" class="form-control border-dark" required>
-              </div>
-              <div class="col-md-6 mb-3">
-                <label for="time">Time</label>
-                <input type="time" class="form-control border-dark" required>
-              </div>
-            </div> <!--form-row end-->
-            <div class="form-row">
-              <div class="col-md-12 col-sm-12">
-                <label for="message">Message</label>
-                <textarea name="" class="form-control border-dark">Your messages</textarea>
-              </div>
-            </div> <!--form-row end-->
-            <div class="form-row justify-content-center py-3">
-              <div class="col-6 p-2">
-                <button type="submit" class="col-12 btn border-dark custom-btn">Submit</button>
-              </div>
+    <div class="nav-buttons ml-3">
+    <button class="btn btn-outline-primary btn-sm mr-2" data-toggle="modal" data-target="#loginModal">
+        <i class="fas fa-sign-in-alt mr-1"></i>Login
+    </button>
+    <div class="user-menu" style="display: none;">
+        <div class="user-avatar">U</div>
+        <div class="user-dropdown">
+            <button class="btn dropdown-toggle" type="button" data-toggle="dropdown">
+                User
+            </button>
+            <div class="dropdown-menu">
+                <a class="dropdown-item" href="#"><i class="fas fa-user mr-2"></i>Profile</a>
+                <a class="dropdown-item" href="#"><i class="fas fa-history mr-2"></i>Reservations</a>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="#" onclick="logout()"><i class="fas fa-sign-out-alt mr-2"></i>Logout</a>
             </div>
-          </form>
         </div>
-      </div> <!--row end-->
+    </div>
+</div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="menu-hero">
+    <div class="container">
+      <div class="menu-hero-content">
+        <h1>Table Reservation</h1>
+        <p>Book your perfect dining experience with us</p>
+      </div>
     </div>
   </section>
-  </main>
-  <!-- footer 4-->
-  <footer class="">
+
+  <!-- Reservation Form Section -->
+  <section class="section-padding">
     <div class="container">
-      <div class="row">
-        <div class="col-lg-4 col-md-12 text-center">
-          <hr class="pt-5 mt-5">
-        </div>
-        <div class="col-lg-4 col-md-12 text-center">
-          <img src="img/logo1.png" height="150" alt="CHACHO logo">
-        </div>
-        <div class="col-lg-4 col-md-12 text-center">
-          <hr class="pt-5 mt-5">
-        </div>
-      </div> <!--row end-->
-      
       <div class="row justify-content-center">
-        <div class="col-md-8 col-sm-12px-2 py-3">
-          <div class="text-center py-3">
-            <h4>WEEKLY NEWSLETTER</h4>
-          </div>
-          <form action="#">
-            <div class="form-row">
-              <div class="col-md col-sm-12 p-2">
-                <input type="text" class="form-control border-dark" placeholder="Name">
+        <div class="col-lg-10">
+          <div class="reservation-card">
+            <div class="row">
+              <div class="col-lg-8">
+                <div class="reservation-form">
+                  <div class="form-header text-center mb-5">
+                    <h2 class="text-primary">Book a Table</h2>
+                    <p class="text-muted">We look forward to welcoming you back to CHACHO</p>
+                    <div class="alert alert-info mt-3">
+                      <small>
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Please note that we require card details to secure your booking. 
+                        In the event that the reservation is not cancelled with 24 hours' notice, 
+                        it will result in a charge of £20 per guest.
+                      </small>
+                    </div>
+                  </div>
+
+                  <form id="reservationForm">
+                    <div class="row">
+                      <div class="col-md-6 mb-4">
+                        <div class="form-group">
+                          <label for="fullName" class="form-label">Full Name *</label>
+                          <input type="text" class="form-control" id="fullName" required placeholder="Enter your full name">
+                        </div>
+                      </div>
+                      <div class="col-md-6 mb-4">
+                        <div class="form-group">
+                          <label for="email" class="form-label">Email Address *</label>
+                          <input type="email" class="form-control" id="email" required placeholder="Enter your email">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-6 mb-4">
+                        <div class="form-group">
+                          <label for="guests" class="form-label">Number of Guests *</label>
+                          <select class="form-control" id="guests" required>
+                            <option value="">Select number of guests</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5">5 People</option>
+                            <option value="6">6 People</option>
+                            <option value="7">7 People</option>
+                            <option value="8">8 People</option>
+                            <option value="9">9 People</option>
+                            <option value="10">10 People</option>
+                            <option value="11">More than 10</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-md-6 mb-4">
+                        <div class="form-group">
+                          <label for="phone" class="form-label">Phone Number *</label>
+                          <input type="tel" class="form-control" id="phone" required placeholder="+1 (555) 123-4567">
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row">
+                      <div class="col-md-6 mb-4">
+                        <div class="form-group">
+                          <label for="date" class="form-label">Date *</label>
+                          <input type="date" class="form-control" id="date" required>
+                        </div>
+                      </div>
+                      <div class="col-md-6 mb-4">
+                        <div class="form-group">
+                          <label for="time" class="form-label">Time *</label>
+                          <input type="time" class="form-control" id="time" required>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                      <label for="specialRequests" class="form-label">Special Requests</label>
+                      <textarea class="form-control" id="specialRequests" rows="4" placeholder="Any special requirements or preferences..."></textarea>
+                    </div>
+
+                    <div class="form-group mb-4">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="terms" required>
+                        <label class="form-check-label" for="terms">
+                          I agree to the <a href="#" class="text-primary">terms and conditions</a> and cancellation policy
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="text-center">
+                      <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="far fa-calendar-check mr-2"></i>Book My Table
+                      </button>
+                    </div>
+                  </form>
+                </div>
               </div>
-              <div class="col-md-7 col-sm-12 p-2">
-                <input type="email" class="form-control border-dark" placeholder="Email">
+
+              <div class="col-lg-4">
+                <div class="reservation-info">
+                  <div class="info-card">
+                    <h4 class="info-title">Restaurant Info</h4>
+                    
+                    <div class="info-item">
+                      <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                      </div>
+                      <div class="info-content">
+                        <h6>Opening Hours</h6>
+                        <p>Monday - Friday: 8:00 AM - 10:00 PM<br>
+                           Saturday: 9:00 AM - 11:00 PM<br>
+                           Sunday: 10:00 AM - 9:00 PM</p>
+                      </div>
+                    </div>
+
+                    <div class="info-item">
+                      <div class="info-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                      </div>
+                      <div class="info-content">
+                        <h6>Location</h6>
+                        <p>Trading Square, 5<br>Bila Tserkva, Kyiv region<br>09100</p>
+                      </div>
+                    </div>
+
+                    <div class="info-item">
+                      <div class="info-icon">
+                        <i class="fas fa-phone"></i>
+                      </div>
+                      <div class="info-content">
+                        <h6>Contact</h6>
+                        <p>+111 222 333<br>CHACHO@gmail.com</p>
+                      </div>
+                    </div>
+
+                    <div class="info-item">
+                      <div class="info-icon">
+                        <i class="fas fa-utensils"></i>
+                      </div>
+                      <div class="info-content">
+                        <h6>Capacity</h6>
+                        <p>Up to 50 guests<br>Private rooms available</p>
+                      </div>
+                    </div>
+
+                    <div class="info-highlight">
+                      <i class="fas fa-star mr-2"></i>
+                      <strong>Best table in the house guaranteed!</strong>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div class="col-12 p-2">
-                <button type="submit" class="col-12 btn border-dark custom-btn">SUBSCRIBE</button>
-              </div>
-            </div>
-          </form>
-        </div>
-      </div><!--row end-->
-      
-      <div class="row justify-content-center">
-        <div class="col-md-9 col-sm-10 px-2 py-3">
-          <div class="d-flex justify-content-between py-3 my-2">
-            <a href="www.twitter.com" class="icon-link"><i class="fab fa-twitter"></i></a>
-            <a href="www.pinterest.com" class="icon-link"><i class="fab fa-pinterest"></i></a>
-            <a href="www.instagram.com" class="icon-link"><i class="fab fa-instagram"></i></a>
-            <a href="www.facebook.com" class="icon-link"><i class="fab fa-facebook"></i></a>
-          </div>
-        </div>
-      </div> <!--row end-->
-      
-      <div class="row">
-        <div class="col-md-4 col-sm-12 py-4 text-sm-center text-md-left">
-          <div class="flex-column">
-            <div class="py-2 p-1 m-2"><a href="index.html" class="footer-link-item">HOME</a></div>
-            <div class="py-2 p-1 m-2"><a href="menu.html" class="footer-link-item">MENU</a></div>
-            <div class="py-2 p-1 m-2"><a href="reservation.html" class="footer-link-item">RESERVATION</a></div>
-            <div class="py-2 p-1 m-2"><a href="about.html" class="footer-link-item">ABOUT US</a></div>
-            <div class="py-2 p-1 m-2"><a href="contact.html" class="footer-link-item">CONTACT US</a></div>
-          </div>
-        </div>
-        <div class="col-md-4 col-sm-12 py-4 text-sm-center text-md-left">
-          <div class="flex-column">
-            <div class="py-2 p-1 m-2">
-              <i class="fas fa-phone-volume fs-30"></i>
-              <a href="tel:+111 222 333"><span class="footer-link-item">+111 222 333</span></a>
-            </div>
-            <div class="py-2 p-1 m-2">
-              <i class="fas fa-envelope-open-text fs-30"></i>
-              <a href="mailto:CHACHO@gmail.com"><span class="footer-link-item"> CHACHO@gmail.com</span></a>
-            </div>
-            <div class="py-2 p-1 m-2">
-              <i class="fas fa-map-marker fs-30"></i>
-              <a href="https://maps.app.goo.gl/EYzNMQo9qD1wD5df9"><span class="footer-link-item">Trading Square, 5, Bila Tserkva, Kyiv region, 09100</span></a>
             </div>
           </div>
-        </div>
-        <div class="col-md-4 col-sm-12 py-4 text-sm-center text-md-left">
-<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2575.4086638372783!2d30.113849799999997!3d49.7971843!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40d3421999fa4839%3A0xb4a191842fdebdd7!2z0KfQsNGH0LAg0JrQsNCy0LrQsNC30YHRjNC60LAg0LrRg9GF0L3Rjw!5e0!3m2!1suk!2sua!4v1758714728575!5m2!1suk!2sua" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>        </div>
-      </div> <!--row end-->
-    </div> <!--container end-->
-    <div class="container-fluid bg-footer-dark text-white">
-      <div class="row">
-        <div class="col-12 text-center py-3 my-2">
-          <small>Copyright &copy; 2021 CHACHO. All rights reserved.</small>
         </div>
       </div>
     </div>
-  </footer> <!--footer end-->
+  </section>
+
+  <!-- Why Reserve Section -->
+  <section class="bg-light section-padding">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 text-center mb-5">
+          <h2>Why Reserve With Us?</h2>
+          <p class="lead">Experience the CHACHO difference</p>
+        </div>
+      </div>
+      
+      <div class="row">
+        <div class="col-md-4 text-center mb-4">
+          <div class="feature-icon">
+            <i class="fas fa-crown"></i>
+          </div>
+          <h5>Priority Seating</h5>
+          <p class="text-muted">Guaranteed best tables with preferred views</p>
+        </div>
+        
+        <div class="col-md-4 text-center mb-4">
+          <div class="feature-icon">
+            <i class="fas fa-gift"></i>
+          </div>
+          <h5>Special Treatment</h5>
+          <p class="text-muted">Complimentary welcome drinks for reservations</p>
+        </div>
+        
+        <div class="col-md-4 text-center mb-4">
+          <div class="feature-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h5>No Waiting</h5>
+          <p class="text-muted">Walk directly to your prepared table</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-about">
+          <div class="footer-logo">
+            <img src="img/logo1.png" alt="CHACHO Logo">
+          </div>
+          <p>Experience the finest culinary journey at CHACHO Restaurant, where tradition meets innovation in every bite.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-tripadvisor"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Contact Info</h4>
+          <ul>
+            <li><i class="fas fa-map-marker-alt mr-2"></i>Trading Square, 5, Bila Tserkva</li>
+            <li><i class="fas fa-phone mr-2"></i>+111 222 333</li>
+            <li><i class="fas fa-envelope mr-2"></i>CHACHO@gmail.com</li>
+          </ul>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Opening Hours</h4>
+          <ul>
+            <li><strong>Monday - Friday</strong><br>8:00am - 5:00pm</li>
+            <li><strong>Saturday</strong><br>8:00am - 3:00pm</li>
+            <li><strong>Sunday</strong><br>Closed</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2021 CHACHO. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Go to Top Button -->
+  <a href="#" class="gotoupbtn"><i class="fas fa-chevron-up"></i></a>
+
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/js.js"></script>
   
-  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.min.js" integrity="sha384-+YQ4JLhjyBLPDQt//I+STsc9iw4uQqACwlvpslubQzn4u2UU2UFM80nGisd026JF" crossorigin="anonymous"></script>
+  <style>
+    .reservation-card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    
+    .reservation-form {
+      padding: 3rem;
+    }
+    
+    .reservation-info {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      height: 100%;
+      padding: 3rem 2rem;
+    }
+    
+    .info-card {
+      height: 100%;
+    }
+    
+    .info-title {
+      color: white;
+      margin-bottom: 2rem;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+    
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+    
+    .info-icon {
+      background: rgba(255,255,255,0.2);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 1rem;
+      flex-shrink: 0;
+    }
+    
+    .info-content h6 {
+      color: white;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+    
+    .info-content p {
+      color: rgba(255,255,255,0.8);
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    
+    .info-highlight {
+      background: rgba(255,255,255,0.1);
+      padding: 1rem;
+      border-radius: 10px;
+      text-align: center;
+      margin-top: 2rem;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .form-label {
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-control {
+      border: 2px solid #e9ecef;
+      border-radius: 10px;
+      padding: 12px 15px;
+      transition: var(--transition);
+    }
+    
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.1);
+    }
+    
+    .alert-info {
+      background: rgba(23, 162, 184, 0.1);
+      border: 1px solid rgba(23, 162, 184, 0.2);
+      border-radius: 10px;
+    }
+    
+    @media (max-width: 768px) {
+      .reservation-form {
+        padding: 2rem;
+      }
+      
+      .reservation-info {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+
+<!-- Login Modal -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+    <div class="modal-dialog modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Sign In</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-group">
+                        <label for="modalEmail">Email</label>
+                        <input type="email" class="form-control" id="modalEmail" placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="modalPassword">Password</label>
+                        <input type="password" class="form-control" id="modalPassword" placeholder="Enter your password">
+                    </div>
+                    <div class="form-group form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMeModal">
+                        <label class="form-check-label" for="rememberMeModal">Remember me</label>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-block" onclick="showLoginMessage()">
+                        Sign In
+                    </button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="#" class="text-muted">Forgot password?</a>
+                </div>
+                <hr>
+                <div class="text-center">
+                    <p class="text-muted mb-2">Don't have an account?</p>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="showSignupMessage()">
+                        Create Account
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reservation Modal -->
+<div class="modal fade" id="reservationModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Reserve a Table</h5>
+                <button type="button" class="close" data-dismiss="modal">
+                    <span>&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="reserveName">Full Name</label>
+                                <input type="text" class="form-control" id="reserveName" placeholder="Your name">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="reserveEmail">Email</label>
+                                <input type="email" class="form-control" id="reserveEmail" placeholder="your@email.com">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="reserveDate">Date</label>
+                                <input type="date" class="form-control" id="reserveDate">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="reserveTime">Time</label>
+                                <input type="time" class="form-control" id="reserveTime">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="reserveGuests">Number of Guests</label>
+                                <select class="form-control" id="reserveGuests">
+                                    <option>1 person</option>
+                                    <option>2 people</option>
+                                    <option>3 people</option>
+                                    <option>4 people</option>
+                                    <option>5+ people</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="reservePhone">Phone</label>
+                                <input type="tel" class="form-control" id="reservePhone" placeholder="+1 (555) 123-4567">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="reserveNotes">Special Requests</label>
+                        <textarea class="form-control" id="reserveNotes" rows="3" placeholder="Any special requirements..."></textarea>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-block" onclick="showReservationMessage()">
+                        Reserve Table
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
   
+  <script>
+    // Set minimum date to today
+    document.addEventListener('DOMContentLoaded', function() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('date').min = today;
+      
+      // Form submission
+      document.getElementById('reservationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Simple validation
+        const formData = new FormData(this);
+        const reservationData = {
+          name: formData.get('fullName'),
+          email: formData.get('email'),
+          guests: formData.get('guests'),
+          date: formData.get('date'),
+          time: formData.get('time'),
+          requests: formData.get('specialRequests')
+        };
+        
+        // Show success message (in real app, you'd send to server)
+        alert('Thank you for your reservation! We will confirm shortly.');
+        this.reset();
+      });
+    });
+  </script>
 </body>
 </html>
