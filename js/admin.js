@@ -1,94 +1,115 @@
-// Admin JavaScript functionality
+// Коли вся сторінка завантажиться, запустити цей код
 document.addEventListener('DOMContentLoaded', function() {
-    // Check authentication
+    // Перевіряємо, чи увійшов адмін
     if (localStorage.getItem('adminLoggedIn') !== 'true') {
+        // Якщо ні, відправляємо на сторінку входу
         window.location.href = 'admin-login.html';
-        return;
+        return; // Зупиняємо виконання коду
     }
 
-    // Initialize admin functionality
-    initAdminNavigation();
-    initMenuManagement();
-    initReservationsManagement();
-    initMessagesManagement();
-    loadDashboardData();
+    // Запускаємо головні функції для сторінки адміна
+    initAdminNavigation(); // Навігація
+    initMenuManagement(); // Керування меню
+    initReservationsManagement(); // Керування бронюваннями
+    initMessagesManagement(); // Керування повідомленнями
+    loadDashboardData(); // Завантаження даних для головної панелі
 });
 
+// Функція для налаштування навігації адміна
 function initAdminNavigation() {
-    // Logout functionality
+    // Функціонал для кнопки виходу
     document.getElementById('logoutBtn').addEventListener('click', function(e) {
-        e.preventDefault();
+        e.preventDefault(); // Забороняємо стандартну дію посилання
+        // Видаляємо запис про те, що адмін увійшов
         localStorage.removeItem('adminLoggedIn');
+        // Відправляємо на сторінку входу
         window.location.href = 'admin-login.html';
     });
 
-    // Sidebar navigation
+    // Навігація по бічній панелі
     document.querySelectorAll('.sidebar .nav-link').forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
             
-            // Update active link
+            // Робимо всі посилання неактивними
             document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active'));
+            // Робимо натиснуте посилання активним
             this.classList.add('active');
             
-            // Show corresponding section
+            // Отримуємо назву секції, яку треба показати
             const targetId = this.getAttribute('href').substring(1);
+            // Ховаємо всі секції контенту
             document.querySelectorAll('.content-section').forEach(section => {
                 section.classList.add('d-none');
             });
+            // Показуємо потрібну секцію
             document.getElementById(targetId).classList.remove('d-none');
         });
     });
 }
 
+// Функція для налаштування керування меню
 function initMenuManagement() {
-    // Load menu items
+    // Завантажуємо страви з меню
     loadMenuItems();
     
-    // Save new menu item
+    // Слухаємо натискання на кнопку збереження страви
     document.getElementById('saveMenuItem').addEventListener('click', function() {
+        // Збираємо дані про страву з форми
         const itemData = {
-            id: Date.now(), // Simple ID generation
+            id: Date.now(), // Простий спосіб дати унікальний номер
             name: document.getElementById('itemName').value,
             category: document.getElementById('itemCategory').value,
             price: parseFloat(document.getElementById('itemPrice').value),
             description: document.getElementById('itemDescription').value,
-            image: document.getElementById('itemImage').value || 'img/placeholder.jpg'
+            image: document.getElementById('itemImage').value || 'img/placeholder.jpg' // Якщо зображення немає, ставимо стандартне
         };
         
+        // Зберігаємо страву
         saveMenuItem(itemData);
+        // Ховаємо вікно для додавання
         $('#addMenuItemModal').modal('hide');
+        // Очищуємо форму
         document.getElementById('addMenuItemForm').reset();
     });
 }
 
+// Функція для керування бронюваннями
 function initReservationsManagement() {
+    // Завантажуємо список бронювань
     loadReservations();
 }
 
+// Функція для керування повідомленнями
 function initMessagesManagement() {
+    // Завантажуємо список повідомлень
     loadMessages();
 }
 
+// Функція для завантаження даних на головну панель
 function loadDashboardData() {
-    // In a real app, you would fetch this from a backend
+    // Дістаємо дані з пам'яті браузера
     const menuItems = JSON.parse(localStorage.getItem('menuItems') || '[]');
     const reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
     const messages = JSON.parse(localStorage.getItem('messages') || '[]');
     
+    // Показуємо кількість страв, бронювань і повідомлень
     document.getElementById('totalMenuItems').textContent = menuItems.length;
     document.getElementById('totalReservations').textContent = reservations.length;
-    document.getElementById('newMessages').textContent = messages.filter(m => !m.read).length;
+    document.getElementById('newMessages').textContent = messages.filter(m => !m.read).length; // Рахуємо тільки непрочитані
     
+    // Рахуємо, скільки бронювань на сьогодні
     const today = new Date().toISOString().split('T')[0];
     document.getElementById('todayReservations').textContent = 
         reservations.filter(r => r.date === today).length;
 }
 
+// Функція для завантаження страв у таблицю
 function loadMenuItems() {
     const menuItems = JSON.parse(localStorage.getItem('menuItems') || '[]');
     const tableBody = document.getElementById('menuItemsTable');
     
+    // Створюємо рядок таблиці для кожної страви
     tableBody.innerHTML = menuItems.map(item => `
         <tr>
             <td><img src="${item.image}" alt="${item.name}" style="width: 50px; height: 50px; object-fit: cover;"></td>
@@ -105,57 +126,73 @@ function loadMenuItems() {
                 </button>
             </td>
         </tr>
-    `).join('');
+    `).join(''); // З'єднуємо всі рядки в один текст
 }
 
+// Функція для збереження страви
 function saveMenuItem(itemData) {
     let menuItems = JSON.parse(localStorage.getItem('menuItems') || '[]');
     
+    // Шукаємо, чи є вже страва з таким номером
     const existingIndex = menuItems.findIndex(item => item.id === itemData.id);
     if (existingIndex >= 0) {
-        // Update existing item
+        // Якщо є, оновлюємо її
         menuItems[existingIndex] = itemData;
     } else {
-        // Add new item
+        // Якщо немає, додаємо як нову
         menuItems.push(itemData);
     }
     
+    // Зберігаємо оновлений список назад у пам'ять
     localStorage.setItem('menuItems', JSON.stringify(menuItems));
+    // Оновлюємо таблицю на сторінці
     loadMenuItems();
+    // Оновлюємо дані на головній панелі
     loadDashboardData();
 }
 
+// Функція для редагування страви
 function editMenuItem(id) {
     const menuItems = JSON.parse(localStorage.getItem('menuItems') || '[]');
+    // Знаходимо потрібну страву за її номером
     const item = menuItems.find(item => item.id === id);
     
     if (item) {
+        // Заповнюємо форму даними цієї страви
         document.getElementById('itemName').value = item.name;
         document.getElementById('itemCategory').value = item.category;
         document.getElementById('itemPrice').value = item.price;
         document.getElementById('itemDescription').value = item.description;
         document.getElementById('itemImage').value = item.image;
         
-        // Store the ID for updating
+        // Зберігаємо номер страви, яку редагуємо
         document.getElementById('addMenuItemForm').dataset.editingId = id;
+        // Показуємо вікно для редагування
         $('#addMenuItemModal').modal('show');
     }
 }
 
+// Функція для видалення страви
 function deleteMenuItem(id) {
-    if (confirm('Are you sure you want to delete this menu item?')) {
+    // Питаємо підтвердження перед видаленням
+    if (confirm('Ви впевнені, що хочете видалити цю страву?')) {
         let menuItems = JSON.parse(localStorage.getItem('menuItems') || '[]');
+        // Створюємо новий список без цієї страви
         menuItems = menuItems.filter(item => item.id !== id);
+        // Зберігаємо новий список
         localStorage.setItem('menuItems', JSON.stringify(menuItems));
+        // Оновлюємо таблицю та головну панель
         loadMenuItems();
         loadDashboardData();
     }
 }
 
+// Функція для завантаження бронювань у таблицю
 function loadReservations() {
     const reservations = JSON.parse(localStorage.getItem('reservations') || '[]');
     const tableBody = document.getElementById('reservationsTable');
     
+    // Створюємо рядок у таблиці для кожного бронювання
     tableBody.innerHTML = reservations.map(reservation => `
         <tr>
             <td>${reservation.name}</td>
@@ -165,7 +202,7 @@ function loadReservations() {
             <td>${reservation.time}</td>
             <td>${reservation.guests}</td>
             <td>
-                <span class="badge badge-success">Confirmed</span>
+                <span class="badge badge-success">Підтверджено</span>
             </td>
             <td>
                 <button class="btn btn-sm btn-info mr-1">
@@ -179,10 +216,12 @@ function loadReservations() {
     `).join('');
 }
 
+// Функція для завантаження повідомлень у таблицю
 function loadMessages() {
     const messages = JSON.parse(localStorage.getItem('messages') || '[]');
     const tableBody = document.getElementById('messagesTable');
     
+    // Створюємо рядок таблиці для кожного повідомлення
     tableBody.innerHTML = messages.map(message => `
         <tr>
             <td>${message.name}</td>
@@ -191,7 +230,7 @@ function loadMessages() {
             <td>${new Date().toLocaleDateString()}</td>
             <td>
                 <span class="badge ${message.read ? 'badge-secondary' : 'badge-primary'}">
-                    ${message.read ? 'Read' : 'New'}
+                    ${message.read ? 'Прочитано' : 'Нове'}
                 </span>
             </td>
             <td>
@@ -206,9 +245,11 @@ function loadMessages() {
     `).join('');
 }
 
-// Sample data initialization
+// Функція для створення прикладів даних
 function initializeSampleData() {
+    // Перевіряємо, чи є вже страви в пам'яті
     if (!localStorage.getItem('menuItems')) {
+        // Якщо немає, створюємо дві страви для прикладу
         const sampleMenuItems = [
             {
                 id: 1,
@@ -227,9 +268,10 @@ function initializeSampleData() {
                 image: "img/menupage/pancake.jpg"
             }
         ];
+        // Зберігаємо їх у пам'ять
         localStorage.setItem('menuItems', JSON.stringify(sampleMenuItems));
     }
 }
 
-// Initialize sample data on first load
+// Запускаємо створення прикладів даних при першому завантаженні
 initializeSampleData();
